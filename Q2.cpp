@@ -1,6 +1,8 @@
 // Read three numbers and print the largest.
 #include <iostream>
 
+int largest(int num1, int num2, int num3);
+
 int main()
 {
     int num1, num2, num3;
@@ -11,15 +13,21 @@ int main()
     std::cout << "Enter third number : ";
     std::cin >> num3;
 
+    std::cout << largest(num1, num2, num3) << " is greatest";
+
+    return 0;
+}
+
+int largest(int num1, int num2, int num3)
+{
     if (num1 > num2)
     {
         if (num1 > num3)
-            std::cout << num1 << " is greatest";
+            return num1;
     }
 
     else if (num2 > num3)
-        std::cout << num2 << " is greatest";
+        return num2;
     else
-        std::cout << num3 << " is greatest";
-    return 0;
+        return num3; // give 3rd number biggest , wrong value, check this
 }
